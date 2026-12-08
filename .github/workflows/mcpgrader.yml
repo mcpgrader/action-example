@@ -41,5 +41,5 @@ jobs:
           fail-under: B
           # Pull requests from forks get a read-only token, so skip the
           # comment and the SARIF upload for them. The grade still gates the job.
-          comment: ${{ github.event.pull_request.head.repo.fork != true }}
-          sarif: ${{ github.event.pull_request.head.repo.fork != true }}
+          comment: ${{ github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]') }}
+          sarif: ${{ github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]') }}
