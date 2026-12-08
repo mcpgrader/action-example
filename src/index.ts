@@ -60,10 +60,8 @@ server.registerTool(
   "get_note",
   {
     title: "Get note",
-    description:
-      "Look up one note by id and return it as JSON with its id, title, body, category and createdAt timestamp. Returns an error if the id does not exist.",
     inputSchema: {
-      id: z.string().min(1).describe("Id of the note, as returned by add_note or list_notes."),
+      id: z.string().min(1),
     },
     annotations: {
       readOnlyHint: true,
@@ -99,17 +97,9 @@ server.registerTool(
   "search_notes",
   {
     title: "Search notes",
-    description:
-      "Find notes whose title or body contains the query text, ignoring case, and return a JSON array of matching notes. The array is empty when nothing matches.",
     inputSchema: {
-      query: z.string().min(1).describe("Text to look for in note titles and bodies. Must not be empty."),
+      query: z.string().min(1),
       limit,
-    },
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
     },
   },
   ({ query, limit }) => run(() => store.search(query, limit)),
